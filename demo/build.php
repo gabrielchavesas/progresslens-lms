@@ -44,14 +44,16 @@ foreach ([2, 0, 4, 4, 3, 4, 1, 0, 4, 2, 4, 4] as $i => $n) {
 <html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Progress Lens · Demonstração</title>
 <style>
-body{margin:0;font:15px/1.5 system-ui,sans-serif;color:#202421;background:#fff}
-main,header div{width:min(1180px,92%);margin:auto}
-header{border-bottom:1px solid #dfe3df}
+body{margin:0;font:15px/1.5 Geist,system-ui,sans-serif;color:oklch(.2 .01 140);background:oklch(.968 .003 120)}
+main,header div{width:min(1180px,calc(100% - 32px));margin:auto}
 header div,header h1{display:flex;align-items:center;gap:10px}
-header div{justify-content:space-between;padding:16px 0}
-header h1{font-size:17px;font-weight:600;letter-spacing:-.6px;margin:0;white-space:nowrap}
-header span{font-size:13px;color:#595e5b;text-align:right}
-@media(max-width:550px){header span{font-size:12px;max-width:128px}main,header div{width:calc(100% - 32px)}}
+header div{justify-content:space-between;padding:20px 0 4px}
+header h1{font-size:16px;font-weight:600;letter-spacing:-.02em;margin:0;white-space:nowrap}
+header span{font:500 12px/1.4 "Geist Mono",ui-monospace,monospace;color:oklch(.5 .01 140);background:#fff;border:1px solid oklch(.2 .01 140/.09);border-radius:999px;padding:6px 12px;text-align:right}
+header svg{color:oklch(.48 .14 138)}
+main .plens{margin:12px auto 32px;padding:0;background:none}
+main .plens+a{color:oklch(.48 .14 138)}
+@media(max-width:550px){header span{font-size:11px;max-width:150px;border-radius:12px}main .plens{margin-top:8px}}
 <?php readfile("$root/panel.css"); ?>
 </style>
 <header><div><h1><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">

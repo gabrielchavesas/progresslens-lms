@@ -16,9 +16,9 @@ A implementação é nova. O identificador local_progresslens permite uma instal
 
 ## Acompanhar a turma
 
-O diário de classe mostra uma coluna por critério em cursos com até cinco critérios e espaço disponível. A marca verde indica um registro de cumprimento e o traço indica ausência de registro. Um curso pode aceitar critérios alternativos. Por isso, é possível ter uma conclusão oficial mesmo com traços na linha.
+O topo resume a turma em cartões: taxa de conclusão com uma barra por aluno, situações (que também filtram a lista), pendências e quantos alunos cumpriram cada critério. Abaixo, o diário de classe mostra uma coluna por critério em cursos com até cinco critérios e espaço disponível. A marca verde indica um registro de cumprimento e o traço indica ausência de registro. Um curso pode aceitar critérios alternativos. Por isso, é possível ter uma conclusão oficial mesmo com traços na linha.
 
-No celular, escolha a situação no seletor ao lado da busca e toque no nome para consultar os critérios. Em cursos com mais de cinco critérios, a lista também usa a contagem resumida. O detalhe sempre mostra cada item e sua situação. Em larguras intermediárias, consulte a próxima ação no detalhe.
+No celular, escolha a situação no seletor junto da busca e toque no nome para consultar os critérios. Em cursos com mais de cinco critérios, a lista também usa a contagem resumida. O detalhe sempre mostra cada item e sua situação. Em larguras intermediárias, consulte a próxima ação no detalhe.
 
 
 - Selecione **Pendências** para ocultar as conclusões oficiais. Selecione uma situação para filtrar ou pressione novamente para desfazer. A busca por nome combina com o filtro e mantém os acentos.

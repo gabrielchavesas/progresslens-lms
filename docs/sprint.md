@@ -50,6 +50,12 @@ A atualização do componente foi aplicada no Moodle de laboratório. Os testes 
 
 No Chromium offline foram testadas as abas em 1440 px, o seletor em 390 px, busca e paginação, incluindo CSV com múltiplas páginas. A inspeção visual conferiu 320, 390, 768 e 1440 px. A análise automatizada da tela inicial não encontrou violações nessas larguras. O teste de grande quantidade de critérios cobre o modelo de apresentação, sem avaliar desempenho em carga real.
 
+## Revisão visual após a 0.2.0 · Painel em cartões
+
+Na branch principal, depois da release 0.2.0, o topo do painel passou a ser um conjunto de cartões em tema claro: taxa de conclusão com uma barra por aluno, situações com segmentos que filtram a lista, pendências e quantos alunos cumpriram cada critério. O diário de classe continua abaixo, com as mesmas colunas, filtros, busca, detalhe e exportação.
+
+A mudança alterou só o template, a folha de estilos, o módulo AMD e o cabeçalho da demonstração. As classes PHP e as regras do domínio são as mesmas da 0.2.0. O teste da demonstração offline (tests/demo.cjs) passou em 1440 e 390 px, sem rolagem horizontal. O ensaio integrado no Moodle de laboratório ainda não foi repetido com este visual. Em uma instalação existente, limpe os caches do Moodle após atualizar os arquivos.
+
 ## Capturas da demonstração
 
 [Visão geral em computador](imagens/painel.png) · [Pendências em celular](imagens/pendencias.png)

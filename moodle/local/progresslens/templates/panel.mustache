@@ -1,77 +1,120 @@
 {{! SPDX-License-Identifier: GPL-3.0-or-later }}
 <section class="plens" aria-labelledby="pl-title">
-  <div class="pl-titlebar">
-    <div>
-      <h2 id="pl-title">{{l.pluginname}}</h2>
-      <div class="pl-course">{{course}}</div>
-    </div>
-    {{#export}}<button class="pl-download" title="{{l.export}}" type="submit" form="pl-form">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-        <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
-      </svg><span class="pl-export-label">{{l.export}} <span id="pl-export-count">({{total}})</span></span>
-    </button>{{/export}}
+  {{#message}}
+  <div class="pl-tile pl-message">
+    <h2 id="pl-title">{{l.pluginname}}</h2>
+    <div class="pl-course">{{course}}</div>
+    <p role="status">{{message}}</p>
   </div>
-  {{#message}}<p role="status">{{message}}</p>{{/message}}
+  {{/message}}
   {{^message}}
-  <div class="pl-overview">
-    <div><strong>{{completed}} {{l.of}} {{total}}</strong> {{l.finished}} <span>({{rate}}%)</span></div>
-    <button class="pl-pending" type="button" data-status="pending" aria-pressed="false">{{l.show}} <b>{{pending}}</b>
-      <svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg>
-    </button>
-  </div>
-  <div class="pl-tools">
-    <div class="pl-filters" role="group" aria-label="{{l.status}}">
-      <button type="button" data-status="all" aria-pressed="true">{{l.all}} <b>{{total}}</b></button>
-      {{#states}}<button type="button" data-status="{{key}}" aria-pressed="false">{{label}} <b>{{count}}</b></button>{{/states}}
-    </div>
-    <select class="pl-picker" aria-label="{{l.status}}">
-      <option value="all">{{l.all}} ({{total}})</option>
-      <option value="pending">{{l.show}} ({{pending}})</option>
-      {{#states}}<option value="{{key}}">{{label}} ({{count}})</option>{{/states}}
-    </select>
-    <form method="post" id="pl-form" {{#demo}}data-demo="1"{{/demo}}>
-      {{^demo}}<input type="hidden" name="id" value="{{id}}"><input type="hidden" name="sesskey" value="{{sesskey}}">{{/demo}}
-      <input type="hidden" name="export" value="1"><input type="hidden" name="status" value="all">
-      <label class="pl-search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-        <input type="search" name="q" autocomplete="off" maxlength="100" aria-label="{{l.search}}" placeholder="{{l.search}}">
-      </label>
-    </form>
-  </div>
-  <div class="pl-result" id="pl-list-title" tabindex="-1">
-    <span role="status">{{l.students}} <span id="pl-count">{{total}}</span></span>
-    <button type="button" class="pl-reset" disabled>{{l.reset}}</button>
-  </div>
-  <div class="pl-list {{#matrix}}pl-matrix{{/matrix}}" style="--cols:{{width}}">
-    <div class="pl-grid pl-head">
-      <span>{{l.student}}</span>
-      {{#matrix}}{{#columns}}<span class="pl-col">{{.}}</span>{{/columns}}{{/matrix}}
-      <span class="pl-total">{{l.summary}}</span>
-      <span class="pl-task">{{l.action}}</span>
-    </div>
-    {{#rows}}
-    <details class="pl-row pl-{{state}}" data-state="{{state}}">
-      <summary class="pl-grid">
-        <span class="pl-person"><strong>{{name}}</strong><span class="pl-badge">{{status}}</span></span>
-        {{#matrix}}{{#cells}}<span class="pl-col {{#met}}pl-met{{/met}}" aria-hidden="true">
-          {{#met}}<svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4 4 8-9"/></svg>{{/met}}
-          {{^met}}–{{/met}}
-        </span>{{/cells}}{{/matrix}}
-        <span class="pl-ratio">{{done}} / {{total}}</span>
-        <span class="pl-action">{{action}}</span>
-        <svg class="pl-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-      </summary>
-      <div class="pl-detail">
-        <div><b>{{l.summary}}</b><ul>{{#cells}}<li><span>{{label}}</span><span class="{{#met}}pl-done{{/met}}">{{#met}}{{l.met}}{{/met}}{{^met}}{{l.unmet}}{{/met}}</span></li>{{/cells}}</ul></div>
-        <div><b>{{l.action}}</b><p>{{action}}</p><small>{{l.hint}}</small></div>
+  <div class="pl-bento">
+    <div class="pl-tile pl-hero">
+      <div class="pl-hero-top">
+        <div>
+          <h2 id="pl-title">{{l.pluginname}}</h2>
+          <div class="pl-course">{{course}}</div>
+        </div>
+        <div class="pl-hero-rate">
+          <span class="pl-label">{{l.rate}}</span>
+          <strong class="pl-rate">{{rate}}%</strong>
+          <span class="pl-overview"><b>{{completed}} {{l.of}} {{total}}</b> {{l.finished}}</span>
+        </div>
       </div>
-      {{#hasopen}}<div hidden class="pl-open">{{#open}}<span>{{.}}</span>{{/open}}</div>{{/hasopen}}
-    </details>
-    {{/rows}}
-    <p id="pl-empty" hidden>{{l.noresult}}</p>
-    <div class="pl-pages" hidden><span id="pl-range" data-of="{{l.of}}"></span>
-      <button type="button" id="pl-prev">{{l.previous}}</button><button type="button" id="pl-next">{{l.next}}</button>
+      <div class="pl-bars" aria-hidden="true">
+        {{#rows}}<span class="pl-bar pl-bar-{{state}}" style="--d:{{done}};--t:{{total}}" data-label="{{name}} · {{done}} / {{total}}"></span>{{/rows}}
+      </div>
+      <div class="pl-axis" aria-hidden="true"><span>{{l.students}}</span><span class="pl-axis-now" data-idle="{{l.criteria}}">{{l.criteria}}</span><span>{{total}}</span></div>
+    </div>
+
+    <div class="pl-tile pl-states">
+      <div class="pl-head"><h3>{{l.status}}</h3><span class="pl-tag">{{total}} {{l.students}}</span></div>
+      <div class="pl-segments" aria-hidden="true">
+        {{#states}}<span class="pl-seg-{{key}}" style="--n:{{count}}"></span>{{/states}}
+      </div>
+      <div class="pl-filters" role="group" aria-label="{{l.status}}">
+        <button type="button" data-status="all" aria-pressed="true"><i class="pl-dot-all"></i>{{l.all}} <b>{{total}}</b></button>
+        {{#states}}<button type="button" data-status="{{key}}" aria-pressed="false"><i class="pl-dot-{{key}}"></i>{{label}} <b>{{count}}</b></button>{{/states}}
+      </div>
+    </div>
+
+    <div class="pl-focus">
+      <div class="pl-head"><h3>{{l.show}}</h3></div>
+      <strong class="pl-big">{{pending}}</strong>
+      <span class="pl-focus-sub">{{l.pending}}</span>
+      <div class="pl-track-box">
+        <div class="pl-track-row"><span>{{l.rate}}</span><b>{{rate}}%</b></div>
+        <div class="pl-track"><div style="width:{{rate}}%"></div></div>
+      </div>
+      <button class="pl-pending" type="button" data-status="pending" aria-pressed="false">{{l.show}} <b>{{pending}}</b>
+        <svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+      </button>
+    </div>
+
+    {{#matrix}}
+    <div class="pl-tile pl-criteria">
+      <div class="pl-head"><h3>{{l.summary}}</h3><span class="pl-tag">{{l.criteria}}</span></div>
+      <ul>
+        {{#columns}}<li><span class="pl-crit-name">{{.}}</span><span class="pl-crit-count"><b>0</b> / {{total}}</span><span class="pl-crit-bar"><i></i></span></li>{{/columns}}
+      </ul>
+    </div>
+    {{/matrix}}
+
+    <div class="pl-tile pl-students">
+      <div class="pl-tools">
+        <div class="pl-result" id="pl-list-title" tabindex="-1">
+          <h3>{{l.students}}</h3>
+          <span role="status" class="pl-tag" id="pl-count">{{total}}</span>
+          <button type="button" class="pl-reset" disabled>{{l.reset}}</button>
+        </div>
+        <div class="pl-actions">
+          <select class="pl-picker" aria-label="{{l.status}}">
+            <option value="all">{{l.all}} ({{total}})</option>
+            <option value="pending">{{l.show}} ({{pending}})</option>
+            {{#states}}<option value="{{key}}">{{label}} ({{count}})</option>{{/states}}
+          </select>
+          <form method="post" id="pl-form" {{#demo}}data-demo="1"{{/demo}}>
+            {{^demo}}<input type="hidden" name="id" value="{{id}}"><input type="hidden" name="sesskey" value="{{sesskey}}">{{/demo}}
+            <input type="hidden" name="export" value="1"><input type="hidden" name="status" value="all">
+            <label class="pl-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+              <input type="search" name="q" autocomplete="off" maxlength="100" aria-label="{{l.search}}" placeholder="{{l.search}}">
+            </label>
+          </form>
+          {{#export}}<button class="pl-download" title="{{l.export}}" type="submit" form="pl-form">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span class="pl-export-label">{{l.export}} <span id="pl-export-count">({{total}})</span></span>
+          </button>{{/export}}
+        </div>
+      </div>
+      <div class="pl-list {{#matrix}}pl-matrix{{/matrix}}" style="--cols:{{width}}">
+        <div class="pl-grid pl-head-row">
+          <span>{{l.student}}</span>
+          {{#matrix}}{{#columns}}<span class="pl-col">{{.}}</span>{{/columns}}{{/matrix}}
+          <span class="pl-total">{{l.summary}}</span>
+          <span class="pl-task">{{l.action}}</span>
+        </div>
+        {{#rows}}
+        <details class="pl-row pl-{{state}}" data-state="{{state}}">
+          <summary class="pl-grid">
+            <span class="pl-person"><strong>{{name}}</strong><span class="pl-badge"><i></i>{{status}}</span></span>
+            {{#matrix}}{{#cells}}<span class="pl-col {{#met}}pl-met{{/met}}" aria-hidden="true">{{#met}}<svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4 4 8-9"/></svg>{{/met}}{{^met}}<i></i>{{/met}}</span>{{/cells}}{{/matrix}}
+            <span class="pl-ratio" style="--d:{{done}};--t:{{total}}">{{done}} / {{total}}</span>
+            <span class="pl-action">{{action}}</span>
+            <svg class="pl-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="pl-detail">
+            <div><b>{{l.summary}}</b><ul>{{#cells}}<li><span>{{label}}</span><span class="{{#met}}pl-done{{/met}}">{{#met}}{{l.met}}{{/met}}{{^met}}{{l.unmet}}{{/met}}</span></li>{{/cells}}</ul></div>
+            <div><b>{{l.action}}</b><p>{{action}}</p><small>{{l.hint}}</small></div>
+          </div>
+          {{#hasopen}}<div hidden class="pl-open">{{#open}}<span>{{.}}</span>{{/open}}</div>{{/hasopen}}
+        </details>
+        {{/rows}}
+        <p id="pl-empty" hidden>{{l.noresult}}</p>
+        <div class="pl-pages" hidden><span id="pl-range" data-of="{{l.of}}"></span>
+          <button type="button" id="pl-prev">{{l.previous}}</button><button type="button" id="pl-next">{{l.next}}</button>
+        </div>
+      </div>
+      {{#export}}<small class="pl-notice">{{l.notice}}</small>{{/export}}
     </div>
   </div>
-  {{#export}}<small class="pl-notice">{{l.notice}}</small>{{/export}}
   {{/message}}
 </section>
