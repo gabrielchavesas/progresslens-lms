@@ -1,4 +1,4 @@
-# Progress Lens · Moodle Student Tracker
+# Progress Lens
 
 Versão 0.2.0 alpha · GPL v3 ou posterior · Moodle 5.2
 
